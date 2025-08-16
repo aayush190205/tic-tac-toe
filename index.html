@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">Theme: Royal</button>
+
+  <section id="menuScreen" class="card">
+    <h1>Tic Tac Toe</h1>
+    <p class="subtitle">Choose your mode & options</p>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="playerX">Player X Name</label>
+        <input id="playerX" type="text" placeholder="Player X"/>
+      </div>
+      <div class="field">
+        <label for="playerO">Player O Name</label>
+        <input id="playerO" type="text" placeholder="Player O"/>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label class="checkbox">
+        <input id="enableTimer" type="checkbox"/>
+        <span>Enable per-move timer</span>
+      </label>
+      <div class="field small">
+        <label for="timerSeconds">Seconds</label>
+        <input id="timerSeconds" type="number" min="3" max="60" value="10"/>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label class="checkbox">
+        <input id="tournamentMode" type="checkbox"/>
+        <span>Tournament Mode (Best of 3)</span>
+      </label>
+    </div>
+
+    <div class="btn-row">
+      <button id="playHuman" class="btn">Play vs Human</button>
+      <button id="playAI" class="btn outline">Play vs AI (Coming Soon)</button>
+    </div>
+  </section>
+
+  <section id="gameScreen" class="card hidden">
+    <div class="topbar">
+      <h2 id="status">Ready</h2>
+      <div class="timer" id="timerBox" aria-live="polite">Timer: —</div>
+    </div>
+
+    <div id="board" class="board"></div>
+
+    <div class="scorebar">
+      <div class="score"><span id="nameX">Player X</span> Wins: <strong id="scoreX">0</strong></div>
+      <div class="score">Draws: <strong id="scoreD">0</strong></div>
+      <div class="score"><span id="nameO">Player O</span> Wins: <strong id="scoreO">0</strong></div>
+    </div>
+
+    <div class="btn-row">
+      <button id="restart" class="btn">Restart</button>
+      <button id="backMenu" class="btn outline">Back to Menu</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
